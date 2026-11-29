@@ -49,6 +49,7 @@ const appCtrl = {
         } catch (error) {
             console.error(error.message);
         }
+        await appCtrl.checkProject()
         appCtrl.emit('session')
         appCtrl.emit('project')
     },
@@ -64,12 +65,27 @@ const appCtrl = {
         } catch (error) {
             console.error(error.message);
         }
+        // await appCtrl.checkProject()
+    },
+
+    async checkProject() {
+        appCtrl.projectOk = false;
+        if(!appCtrl.session || !appCtrl.session.project || !appCtrl.session.projectFile) {
+            console.log('no project data')
+            return;
+        }
+        const exists = await fd.exists( appCtrl.session.projectFile );
+        if(exists) {
+            appCtrl.projectOk = true;
+        } else {
+            console.log('project file not exists', appCtrl.session.projectFile)
+        }
     },
 
     async postFile() {
         if(!appCtrl.session.projectFile) return;
         const text = JSON.stringify(appCtrl.session.project,null,2)
-        return  await fd.writeFile( appCtrl.session.projectFile, text )
+        appCtrl.projectOk = !! await fd.writeFile( appCtrl.session.projectFile, text )
     },
 
     // report changes for auto save and browser refresh
@@ -108,10 +124,7 @@ const appCtrl = {
     async saveProject() {
         if(!appCtrl.session.projectFile) return;
         const text = JSON.stringify(appCtrl.session.project,null,2)
-        const ok = await fd.writeFile( appCtrl.session.projectFile, text )
-        // if(!ok) {  // maybe directory was deleted
-        //     await pd.saveProjectAsDlg()
-        // }
+        appCtrl.projectOk = !! await fd.writeFile( appCtrl.session.projectFile, text )
     },
 
     async openProjectFile(filename) {
@@ -123,6 +136,7 @@ const appCtrl = {
             }
             appCtrl.session.projectFile = filename;
             appCtrl.session.project = JSON.parse(txt)
+            appCtrl.projectOk = true;
             handleRecentProject(filename)
             appCtrl.changed('session')
         } catch(err) {

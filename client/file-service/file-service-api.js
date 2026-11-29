@@ -5,8 +5,7 @@
  * @description client interface to backend api
  */
 
-import joinPaths from './joinpaths.js'
-import parsePath from './parse-path.js'
+import {joinPaths, parsePath} from './paths.js'
 
 /**
  * actual backend URL root
@@ -31,9 +30,6 @@ export function getURL(filename) {
     const url = joinPaths( fsURL, 'get', parsed.path, parsed.base )
     return url
 }
-// export function getURL(filename) {
-//     return [fsURL, 'get', filename].join('/')  // encodeURI nicht benötigt, macht Browser
-// }
 
 
 async function postJson( command, data ) {

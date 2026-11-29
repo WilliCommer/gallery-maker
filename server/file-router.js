@@ -82,8 +82,10 @@ router.post('/exists', async function (req, res, next) {
             size: stat.size,
             time: stat.mtime,
         })
+        log('exits TRUE', filePath)
     } catch (err) {
         res.json(false)
+        log('exits FALSE', filePath)
     }
 });
 

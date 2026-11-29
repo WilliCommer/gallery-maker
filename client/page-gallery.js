@@ -2,8 +2,10 @@ import van from 'vanjs-core'
 import * as vanB from 'vanjs-bootstrap'
 import appCtrl from './app-ctrl.js';
 import fs from './file-service.js'
+import i18n from './i18n.js';
 
 const { div, dialog, img, input, textarea, button, span, label } = van.tags;
+const t = i18n.tPath('page-gallery')
 
 // 1. Reaktiver State
 const imagesState = van.state([]);
@@ -117,7 +119,7 @@ const CloseButton = button(
   {
     type: "button",
     class: "fullscreen-modal-close",
-    "aria-label": "Schließen",
+    "aria-label": t('Close'),
     onclick: (event) => {
       event.stopPropagation();
       hideFullscreen();
@@ -130,7 +132,7 @@ const ModalDialog = dialog(
   {
     id: "gallery-list-modal",
     class: "fullscreen-modal",
-    "aria-label": "Vollbildansicht",
+    "aria-label": t("FullScreen"),
     onclick: () => hideFullscreen(),
   },
   CloseButton,
@@ -166,9 +168,10 @@ const GalleryEditor = () => {
 
       if (imagesState.val.length === 0) {
         return div({ class: "alert alert-light text-center border py-5" },
-          "Noch keine Bilder vorhanden. Klicke oben rechts auf „+ Bilder hinzufügen“."
+          t('NoImages')
         );
       }
+
 
       return div({ class: "list-group shadow-sm" },
         imagesState.val.map((item, idx) => {
@@ -199,33 +202,35 @@ const GalleryEditor = () => {
                   class: "btn btn-outline-secondary",
                   disabled: idx === 0,
                   onclick: () => moveItem(idx, idx - 1),
-                  title: "Nach oben"
+                  title: t("Nach oben")
                 }, "↑"),
                 button({
                   class: "btn btn-outline-secondary",
                   disabled: idx === imagesState.val.length - 1,
                   onclick: () => moveItem(idx, idx + 1),
-                  title: "Nach unten"
+                  title: t("Nach unten")
                 }, "↓")
               ),
+
+
               // Cut & Paste Button
               movingIndex.val === null
                 ? button({
                     class: `btn btn-outline-primary btn-sm ${isCompact ? "" : "w-100 py-0 mt-1"}`,
                     style: "font-size: 0.75rem;",
                     onclick: () => (movingIndex.val = idx)
-                  }, "Cut")
+                  }, t("Cut"))
                 : isBeingMoved
                   ? button({
                       class: `btn btn-secondary btn-sm ${isCompact ? "" : "w-100 py-0 mt-1"}`,
                       style: "font-size: 0.75rem;",
                       onclick: () => (movingIndex.val = null)
-                    }, "Abbruch")
+                    },t("Abbruch"))
                   : button({
                       class: `btn btn-success btn-sm ${isCompact ? "" : "w-100 py-0 mt-1"}`,
                       style: "font-size: 0.75rem;",
                       onclick: () => moveItem(movingIndex.val, idx)
-                    }, "Paste")
+                    }, t("Paste"))
             ),
 
             // 2. Bild-Vorschau & Rotation
@@ -251,21 +256,21 @@ const GalleryEditor = () => {
             div({ class: "flex-grow-1" },
               isCompact
                 ? div({ class: "d-flex flex-column" },
-                    span({ class: "fw-semibold text-truncate" }, item.title || "(Ohne Titel)"),
+                    span({ class: "fw-semibold text-truncate" }, item.title || t("(Ohne Titel)")),
                     item.comment && span({ class: "text-muted small text-truncate", style: "max-width: 450px;" }, item.comment)
                   )
                 : [
                     input({
                       type: "text",
                       class: "form-control form-control-sm mb-2 fw-semibold",
-                      placeholder: "Titel eingeben...",
+                      placeholder: t("Titel eingeben..."),
                       value: item.title,
                       oninput: (e) => updateField(idx, "title", e.target.value)
                     }),
                     textarea({
                       class: "form-control form-control-sm",
                       rows: 2,
-                      placeholder: "Optionale Beschreibung...",
+                      placeholder: t("Optionale Beschreibung..."),
                       value: item.comment,
                       oninput: (e) => updateField(idx, "comment", e.target.value)
                     })
@@ -275,7 +280,7 @@ const GalleryEditor = () => {
             // 4. Löschen-Button ganz rechts
             button({
               class: "btn btn-outline-danger btn-sm",
-              title: "Bild aus Liste entfernen",
+              title: t("Bild aus Liste entfernen"),
               onclick: () => removeItem(idx)
             }, "×")
           );
@@ -286,6 +291,36 @@ const GalleryEditor = () => {
     ModalDialog,
   );
 };
+
+
+i18n.addWords({
+  "NoImages": "Noch keine Bilder vorhanden. Klicke oben auf „Bilder hinzufügen“.",
+  "Close": "Schließen",
+  "FullScreen": "Vollbildansicht",
+  "Nach oben": "Nach oben",
+  "Nach unten": "Nach unten",
+  "Cut": "Cut",
+  "Abbruch": "Abbruch",
+  "Paste": "Einfügen",
+  "(Ohne Titel)": "(Ohne Titel)",
+  "Titel eingeben...": "Titel eingeben...",
+  "Optionale Beschreibung...": "Optionale Beschreibung...",
+  "Bild aus Liste entfernen": "Bild aus Liste entfernen",
+}, 'de', 'page-gallery')
+i18n.addWords({
+  "NoImages": "Click on “Add Images” at the top.",
+  "Close": "Close",
+  "FullScreen": "Full Screen",
+  "Nach oben": "move up",
+  "Nach unten": "move down",
+  "Cut": "Cut",
+  "Abbruch": "Cancel",
+  "Paste": "Paste",
+  "(Ohne Titel)": "(No Titel)",
+  "Titel eingeben...": "Enter Titel ...",
+  "Optionale Beschreibung...": "Optional Description...",
+  "Bild aus Liste entfernen": "Remove image from list",
+}, 'en', 'page-gallery')
 
 
 

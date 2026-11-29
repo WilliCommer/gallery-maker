@@ -3,8 +3,7 @@ import { van, Button, Input } from 'vanjs-bootstrap';
 import { Modal } from 'vanjs-bootstrap/modal';
 import * as ft from './file-tools';
 import * as fs from './file-service-api.js';
-import joinPaths from './joinpaths.js';
-import parsePath from './parse-path.js'
+import {joinPaths, parsePath} from './paths.js';
 import EventEmitter from './event-emitter.js'
 import i18n from './i18n.js';
 
@@ -210,7 +209,7 @@ function simpleFileItem({ file, controller }) {
 
 
 /**
- * SelectFileBox is a HTML `<select>` element. It shows the files from `fileData`
+ * SelectFileBox is a HTML &lt;select&gt; element. It shows the files from `fileData`
  * a van component display multi select box
  * 
  * @param {object} param0 
@@ -720,21 +719,6 @@ export async function selectImageFilesDlg({ dir, header, multiple = true }) {
 
 
 /**
- * Image file dialog with image preview
- * 
- * @param {object} param0 
- * @param {string} param0.dir - initial directory 
- * @param {string} param0.header - dialog caption
- * @param {boolean} param0.multiple -  
- * @returns {Directory} - selection
- */
-
-export async function selectDirectoryDlg({ dir, header, event }) {
-    return selectFilesDlg({ dir, header, mode: 'dir', multiple: false, event })
-}
-
-
-/**
  * Open file dialog
  * 
  * @param {object} param0 
@@ -833,3 +817,5 @@ export async function selectFolderDialog({ dir, header, event }) {
     return res;
 
 }
+
+

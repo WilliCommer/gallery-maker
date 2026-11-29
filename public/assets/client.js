@@ -170,32 +170,32 @@ var van_default = {
 function l() {
   return l = Object.assign ? Object.assign.bind() : function(e) {
     for (var l3 = 1; l3 < arguments.length; l3++) {
-      var t8 = arguments[l3];
-      for (var a3 in t8) ({}).hasOwnProperty.call(t8, a3) && (e[a3] = t8[a3]);
+      var t9 = arguments[l3];
+      for (var a3 in t9) ({}).hasOwnProperty.call(t9, a3) && (e[a3] = t9[a3]);
     }
     return e;
   }, l.apply(null, arguments);
 }
 function t(e, l3) {
   if (null == e) return {};
-  var t8 = {};
+  var t9 = {};
   for (var a3 in e) if ({}.hasOwnProperty.call(e, a3)) {
     if (-1 !== l3.indexOf(a3)) continue;
-    t8[a3] = e[a3];
+    t9[a3] = e[a3];
   }
-  return t8;
+  return t9;
 }
 var { option: a } = van_default.tags;
-function n(e, l3, t8) {
+function n(e, l3, t9) {
   return e && !Array.isArray(e) && "object" == typeof e && e.value && (e = (function(e2) {
-    var { value: l4, text: t9 } = e2;
-    return l4 ? (l4 = i(l4, true), t9 = i(t9, false), l4.map((e3, l5) => ({ value: e3, text: t9[l5] }))) : [];
+    var { value: l4, text: t10 } = e2;
+    return l4 ? (l4 = i(l4, true), t10 = i(t10, false), l4.map((e3, l5) => ({ value: e3, text: t10[l5] }))) : [];
   })(e)), e = (e = i(e || [], true)).map(function(e2) {
     let l4 = { value: "", children: "" };
-    return e2 ? Array.isArray(e2) ? (e2.length > 0 && (l4.value = e2[0], l4.children = e2[0]), e2.length > 1 && (l4.value = e2[1]), l4) : "object" == typeof e2 ? (l4.value = e2.value, l4.children = e2.value, ["children", "text", "displayValue"].some((t9) => void 0 !== e2[t9] && (l4.children = e2[t9], true)), l4) : (l4.value = e2, l4.children = e2, l4) : l4;
+    return e2 ? Array.isArray(e2) ? (e2.length > 0 && (l4.value = e2[0], l4.children = e2[0]), e2.length > 1 && (l4.value = e2[1]), l4) : "object" == typeof e2 ? (l4.value = e2.value, l4.children = e2.value, ["children", "text", "displayValue"].some((t10) => void 0 !== e2[t10] && (l4.children = e2[t10], true)), l4) : (l4.value = e2, l4.children = e2, l4) : l4;
   }), l3 ? e.map((e2) => {
     let l4 = { value: e2.value };
-    return void 0 !== t8 && e2.value === t8 && (l4.selected = true), a(l4, e2.children);
+    return void 0 !== t9 && e2.value === t9 && (l4.selected = true), a(l4, e2.children);
   }) : e;
 }
 function i(e, l3) {
@@ -251,8 +251,8 @@ function E(a3) {
   v2 = v2 || k(), c3 = c3 || "rgi_" + v2, i3 = n(i3), f3 = f3 ? { disabled: true } : {};
   const g2 = (e) => {
     u3 && u3({ target: { name: v2, value: e.target.value, type: "radiogroup" } });
-  }, z2 = i3.map((e, t8) => {
-    let a4 = c3 + "_" + t8;
+  }, z2 = i3.map((e, t9) => {
+    let a4 = c3 + "_" + t9;
     return h({ class: "form-check" + (r3 ? " form-check-inline" : "") }, y(l({ class: "form-check-input", type: "radio", id: a4, value: e.value, name: v2, checked: p3 === e.value, oninput: g2 }, f3)), w({ class: "form-check-label", for: a4 }, e.children));
   });
   return h(l({ id: c3, role: "radiogroup", "aria-labelledby": c3, class: () => {
@@ -272,8 +272,8 @@ function O(a3, ...n4) {
     return null != f3 && (l3 += van_default.val(f3) ? " is-valid" : " is-invalid"), l3;
   }, id: d3, type: o2, checked: p3 || false, oninput: (e) => {
     e.stopPropagation();
-    var { checked: l3, name: t8, type: a4 } = e.target;
-    m2.oninput({ target: { value: l3 = !!l3, checked: l3, name: t8, type: a4 } });
+    var { checked: l3, name: t9, type: a4 } = e.target;
+    m2.oninput({ target: { value: l3 = !!l3, checked: l3, name: t9, type: a4 } });
   }, role: b3 ? "switch" : void 0 })), () => i3 ? w({ class: "form-check-label", for: d3 }, i3) : null, ...n4);
 }
 function D(e) {
@@ -298,28 +298,28 @@ function R(a3, ...n4) {
   const I2 = ["checkbox", "radio", "switch"].includes(g2.type), A2 = !r3 && (!g2.type || x.includes(g2.type)), E2 = A2 ? { for: w2 } : { tag: "span" }, O2 = A2 ? {} : { "aria-labelledby": z2 };
   let D2, M2;
   if (I2 ? (b3 ? (M2 = $(l({ bsSize: d3 }, E2), s3), u3 = (null != u3 ? u3 : "") + " mt-2", D2 = S2(l({ bsSize: d3, name: o2, id: w2, class: u3 }, g2), ...n4)) : (M2 = null, D2 = S2(l({ bsSize: d3, name: o2, id: w2, class: u3, label: s3 }, g2), ...n4)), n4 = []) : (M2 = s3 ? $(l({ id: z2, bsSize: d3 }, E2), s3) : null, D2 = S2(l({ bsSize: d3, name: o2, id: w2, class: u3 }, O2, g2))), v2) {
-    let [e, t8] = v2.split(" ");
-    t8 = t8 || 12 - Number(e);
+    let [e, t9] = v2.split(" ");
+    t9 = t9 || 12 - Number(e);
     var N2 = [];
-    return N2.push(M2 ? $(l({ bsSize: d3, col: e, id: z2 }, E2), s3) : h({ class: e ? `col-${e}` : "col" })), N2.push(h({ class: t8 ? `col-${t8}` : "col" }, D2, ...n4)), N2;
+    return N2.push(M2 ? $(l({ bsSize: d3, col: e, id: z2 }, E2), s3) : h({ class: e ? `col-${e}` : "col" })), N2.push(h({ class: t9 ? `col-${t9}` : "col" }, D2, ...n4)), N2;
   }
   if (p3) return h({ class: p3 }, M2, D2, ...n4);
   const L2 = { id: y2 };
   return c3 && (L2.class = van_default.val(c3)), h(L2, M2, D2, ...n4);
 }
-function T({ values: t8 } = {}) {
-  var a3 = [], n4 = 1, i3 = { values: l({}, null != t8 ? t8 : {}), onChange: (e) => (a3.push(e), () => i3.offChange(e)), offChange(e) {
+function T({ values: t9 } = {}) {
+  var a3 = [], n4 = 1, i3 = { values: l({}, null != t9 ? t9 : {}), onChange: (e) => (a3.push(e), () => i3.offChange(e)), offChange(e) {
     a3 = a3.filter((l3) => l3 !== e);
-  }, emitChange(e, l3, t9) {
-    a3.forEach((a4) => a4(e, l3, t9));
+  }, emitChange(e, l3, t10) {
+    a3.forEach((a4) => a4(e, l3, t10));
   }, handleInput(l3) {
-    let { name: t9, value: a4 } = l3.target;
+    let { name: t10, value: a4 } = l3.target;
     var n5;
-    van_default.val(n5 = i3.values[t9]) !== n5 ? i3.values[t9].val = a4 : i3.values[t9] = a4, i3.emitChange(t9, a4, l3);
+    van_default.val(n5 = i3.values[t10]) !== n5 ? i3.values[t10].val = a4 : i3.values[t10] = a4, i3.emitChange(t10, a4, l3);
   }, args(e = {}) {
     var l3;
-    let { name: t9 = "v" + n4++, value: a4, oninput: o2 = i3.handleInput } = e;
-    return a4 = null != (l3 = null != a4 ? a4 : i3.values[t9]) ? l3 : "", i3.values[t9] = a4, { name: t9, value: a4, oninput: o2 };
+    let { name: t10 = "v" + n4++, value: a4, oninput: o2 = i3.handleInput } = e;
+    return a4 = null != (l3 = null != a4 ? a4 : i3.values[t10]) ? l3 : "", i3.values[t10] = a4, { name: t10, value: a4, oninput: o2 };
   } };
   return i3;
 }
@@ -335,8 +335,8 @@ function _({ dom: a3, values: n4, rowClass: i3 = "", formClass: o2 = "", cols: s
     void 0 === o3 && i4 && (o3 = b3.values[i4]);
     let g2 = l({}, v3, f3.args({ name: i4, value: o3, oninput: s4 }));
     if (g2.id = g2.id || b3.id + "-" + g2.name, c3 && !a4.id && (g2.id += "-i"), u3 && void 0 === g2.bsSize && (g2.bsSize = u3), g2.cols = r4 || b3.cols || "", b3.autoRow && !c3 && (r4 = ((e) => {
-      let [l3, t8] = e.split(" ");
-      return l3 = p3(l3), t8 = p3(t8), t8 = t8 || 12 - l3, { l: l3, r: t8, t: l3 + t8, s: l3 + " " + t8 };
+      let [l3, t9] = e.split(" ");
+      return l3 = p3(l3), t9 = p3(t9), t9 = t9 || 12 - l3, { l: l3, r: t9, t: l3 + t9, s: l3 + " " + t9 };
     })(g2.cols), b3.row || (b3.addRow(), b3.colCount = 0), b3.colCount += r4.t, g2.cols = r4.s, b3.colCount > 12 && (b3.addRow(), b3.colCount = r4.t)), d4 && (b3.onvalidate[g2.name] = d4, b3.valid[g2.name] = van_default.state(d4(b3.values[g2.name])), g2.isvalid = b3.valid[g2.name]), c3) {
       if (b3.row || b3.addRow(), delete g2.cols, ["checkbox", "radio", "switch"].includes(a4.type)) return b3.addChildren(h({ class: "input-group-text" }, L(g2)), ...n5), b3;
       if ("combobox" === a4.type && (g2.inline = true), g2.label) {
@@ -350,22 +350,22 @@ function _({ dom: a3, values: n4, rowClass: i3 = "", formClass: o2 = "", cols: s
     let e = "input-group";
     return "sm" === u3 && (e += " input-group-sm"), "lg" === u3 && (e += " input-group-lg"), i3 && (e += " " + i3), h({ class: e });
   })(), van_default.add(b3.dom, b3.row), b3) : l3 ? (b3.row = l3, van_default.add(b3.dom, b3.row), b3) : (b3.row = h({ class: "row" + (b3.rowClass ? " " + b3.rowClass : "") }), van_default.add(b3.dom, b3.row), b3)), addChildren(...l3) {
-    var t8;
-    return van_default.add(null != (t8 = b3.row) ? t8 : b3.dom, ...l3), b3;
+    var t9;
+    return van_default.add(null != (t9 = b3.row) ? t9 : b3.dom, ...l3), b3;
   }, groupIdByName: (e) => b3.id + "-" + e, inputIdByName: (e) => b3.id + "-" + e + "-i", labelIdByName: (e) => b3.id + "-" + e + "-l", getInputElement(e) {
     var l3;
-    const t8 = b3.id + "-" + e + "-i";
+    const t9 = b3.id + "-" + e + "-i";
     var a4;
     try {
-      a4 = b3.dom.querySelectorAll("#" + t8)[0];
+      a4 = b3.dom.querySelectorAll("#" + t9)[0];
     } catch (e2) {
     }
-    return a4 || (a4 = null == (l3 = document) ? void 0 : l3.getElementById(t8)), a4;
+    return a4 || (a4 = null == (l3 = document) ? void 0 : l3.getElementById(t9)), a4;
   }, setValuesImmediately(e) {
-    for (const [l3, t8] of Object.entries(e)) {
-      b3.values[l3] = t8, b3.onvalidate[l3] && (b3.valid[l3].val = b3.onvalidate[l3](t8));
+    for (const [l3, t9] of Object.entries(e)) {
+      b3.values[l3] = t9, b3.onvalidate[l3] && (b3.valid[l3].val = b3.onvalidate[l3](t9));
       let e2 = b3.getInputElement(l3);
-      e2 && ("checkbox" === e2.type ? e2.checked = !!t8 : e2.value = t8, b3.onvalidate[l3] && V(e2, b3.valid[l3].val));
+      e2 && ("checkbox" === e2.type ? e2.checked = !!t9 : e2.value = t9, b3.onvalidate[l3] && V(e2, b3.valid[l3].val));
     }
   }, setValues(e) {
     setTimeout(() => b3.setValuesImmediately(e), 80);
@@ -392,12 +392,12 @@ function W(a3) {
   c3 = n(c3);
   var p3 = van_default.state(m2(c3, van_default.val(a3.value)));
   function f3(e, l3) {
-    let t8 = e.find((e2) => e2.children === l3);
-    return t8 && (l3 = t8.value), l3;
+    let t9 = e.find((e2) => e2.children === l3);
+    return t9 && (l3 = t9.value), l3;
   }
   function m2(e, l3) {
-    var t8 = e.find((e2) => e2.value === l3);
-    return t8 && (l3 = t8.children), l3;
+    var t9 = e.find((e2) => e2.value === l3);
+    return t9 && (l3 = t9.children), l3;
   }
   return o2({ style: van_default.val(a3.style), class: () => {
     let l3 = "input-group";
@@ -406,12 +406,12 @@ function W(a3) {
     let { value: l3 } = e.target;
     p3.val = l3, a3.oninput({ target: { value: f3(c3, l3), name: a3.name, type: a3.type } });
   } })), P({ dropdown: "true", disabled: d3 }), s3({ class: "dropdown-menu" }, c3.map((e) => r3(i3({ class: "dropdown-item", href: "javascript:void(0);", onclick: (l3) => (l3.preventDefault(), (function(e2) {
-    let { name: l4, type: t8 } = a3;
+    let { name: l4, type: t9 } = a3;
     if (e2 = f3(c3, e2), u3) {
-      let l5 = c3.find((l6) => l6.children === e2), t9 = u3(e2, l5);
-      void 0 !== t9 && (e2 = t9);
+      let l5 = c3.find((l6) => l6.children === e2), t10 = u3(e2, l5);
+      void 0 !== t10 && (e2 = t10);
     }
-    p3.val = m2(c3, e2), a3.oninput && a3.oninput({ target: { name: l4, value: e2, type: t8 } }), a3.afteritemclick && a3.afteritemclick({ target: { name: l4, value: e2, type: t8 } });
+    p3.val = m2(c3, e2), a3.oninput && a3.oninput({ target: { name: l4, value: e2, type: t9 } }), a3.afteritemclick && a3.afteritemclick({ target: { name: l4, value: e2, type: t9 } });
   })(e.children), false) }, e.children)))));
 }
 C.set("comboboxp", W);
@@ -423,13 +423,13 @@ function q(a3) {
   const f3 = a3.id + "-options", m2 = (e) => f3 + "-" + e;
   r3 = n(r3);
   var b3 = van_default.state((function(e, l3) {
-    var t8 = e.find((e2) => e2.value === l3);
-    return t8 && (l3 = t8.children), l3;
+    var t9 = e.find((e2) => e2.value === l3);
+    return t9 && (l3 = t9.children), l3;
   })(r3, van_default.val(a3.value)));
   const g2 = van_default.state(false);
   function h2(e, l3) {
-    let t8 = e.find((e2) => e2.children === l3);
-    return t8 && (l3 = t8.value), l3;
+    let t9 = e.find((e2) => e2.children === l3);
+    return t9 && (l3 = t9.value), l3;
   }
   function y2(e) {
     b3.val = e, a3.oninput && a3.oninput({ target: { value: h2(r3, e), name: a3.name, type: a3.type } });
@@ -457,11 +457,11 @@ function q(a3) {
     if (!r3.length || "ArrowDown" !== e.key && "ArrowUp" !== e.key) r3.length && "Enter" === e.key && g2.val ? (e.preventDefault(), w2(b3.val)) : "Escape" === e.key && g2.val && (e.preventDefault(), g2.val = false);
     else {
       e.preventDefault(), g2.val || (g2.val = true);
-      const l3 = "ArrowDown" === e.key ? 1 : -1, t8 = r3.findIndex((e2) => b3.val === e2.children);
-      y2(r3[t8 < 0 ? l3 > 0 ? 0 : r3.length - 1 : (t8 + l3 + r3.length) % r3.length].children);
+      const l3 = "ArrowDown" === e.key ? 1 : -1, t9 = r3.findIndex((e2) => b3.val === e2.children);
+      y2(r3[t9 < 0 ? l3 > 0 ? 0 : r3.length - 1 : (t9 + l3 + r3.length) % r3.length].children);
     }
     p3.onkeydown && p3.onkeydown(e);
-  } })), o2({ id: f3, role: "listbox", class: "dropdown-menu", style: () => `top:100%;left:0;right:0;max-height:16rem;overflow-y:auto;cursor:default;display: ${g2.val ? "block" : "none"};` }, r3.map((l3, t8) => s3(van_default.tags.button({ id: m2(t8), class: () => "dropdown-item" + (l3.children === b3.val ? " active" : ""), type: "button", role: "button", onmousedown: (e) => e.preventDefault(), onclick: () => w2(l3.children) }, l3.children)))), van_default.tags.span({ class: "input-group-text" + (v2 ? " rounded-0" : ""), style: "user-select:none;", role: "button", "aria-label": "Show options", "aria-haspopup": "listbox", "aria-controls": f3, "aria-expanded": () => g2.val, tabindex: -1, onclick: () => {
+  } })), o2({ id: f3, role: "listbox", class: "dropdown-menu", style: () => `top:100%;left:0;right:0;max-height:16rem;overflow-y:auto;cursor:default;display: ${g2.val ? "block" : "none"};` }, r3.map((l3, t9) => s3(van_default.tags.button({ id: m2(t9), class: () => "dropdown-item" + (l3.children === b3.val ? " active" : ""), type: "button", role: "button", onmousedown: (e) => e.preventDefault(), onclick: () => w2(l3.children) }, l3.children)))), van_default.tags.span({ class: "input-group-text" + (v2 ? " rounded-0" : ""), style: "user-select:none;", role: "button", "aria-label": "Show options", "aria-haspopup": "listbox", "aria-controls": f3, "aria-expanded": () => g2.val, tabindex: -1, onclick: () => {
     g2.val = !g2.val;
   } }, "\u25BE"));
 }
@@ -502,9 +502,9 @@ function se(e) {
 function re(e) {
   const l3 = e.match(/^<([a-z0-9-]+)([^>]*)-?>/i);
   if (!l3) return {};
-  const t8 = l3[2], a3 = {}, n4 = /([a-z0-9-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+  const t9 = l3[2], a3 = {}, n4 = /([a-z0-9-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
   let i3;
-  for (; null !== (i3 = n4.exec(t8)); ) {
+  for (; null !== (i3 = n4.exec(t9)); ) {
     var o2, s3, r3;
     const e2 = null != (o2 = null != (s3 = null != (r3 = i3[2]) ? r3 : i3[3]) ? s3 : i3[4]) ? o2 : "";
     a3[i3[1]] = e2;
@@ -512,10 +512,10 @@ function re(e) {
   return a3;
 }
 function ce(e, l3) {
-  const t8 = Object.entries(l3).map(([e2, l4]) => `${e2}="${l4}"`).join(" ");
+  const t9 = Object.entries(l3).map(([e2, l4]) => `${e2}="${l4}"`).join(" ");
   return e.replace(/^<([a-z0-9-]+)[^>]*>/i, (e2, l4) => {
-    const a3 = t8 ? " " : "", n4 = e2.trim().endsWith("/>") ? " /" : "";
-    return `<${l4}${a3}${t8}${n4}>`;
+    const a3 = t9 ? " " : "", n4 = e2.trim().endsWith("/>") ? " /" : "";
+    return `<${l4}${a3}${t9}${n4}>`;
   });
 }
 var ue = ["size"];
@@ -529,16 +529,16 @@ function pe(e, l3) {
 function fe(e, l3) {
   if ("string" != typeof e) return null;
   "object" == typeof l3 && (e = me(e, l3));
-  const t8 = document.createElement("div");
-  return "undefined" != typeof window ? (t8.innerHTML = e, t8.firstChild) : (t8.outerHTML = e, t8);
+  const t9 = document.createElement("div");
+  return "undefined" != typeof window ? (t9.innerHTML = e, t9.firstChild) : (t9.outerHTML = e, t9);
 }
 function me(e, l3) {
   if (e && l3) {
     l3.size && (l3.width = l3.size, l3.height = l3.size);
-    const t8 = re(e);
+    const t9 = re(e);
     Object.entries(l3).forEach(([e2, l4]) => {
-      "size" !== e2 && void 0 !== l4 && (t8[e2] = l4);
-    }), e = ce(e, t8);
+      "size" !== e2 && void 0 !== l4 && (t9[e2] = l4);
+    }), e = ce(e, t9);
   }
   return e;
 }
@@ -561,19 +561,19 @@ function be(a3, n4 = {}) {
   return o2.style && (s3 += o2.style), o2.style = s3, van_default.tags.div(l({}, o2));
 }
 function ge(e) {
-  const { idPrefix: l3 = "icon-", svgClass: t8, spriteId: a3, toDOM: n4 = false, prettify: i3 = false, map: o2 = de } = e || {};
+  const { idPrefix: l3 = "icon-", svgClass: t9, spriteId: a3, toDOM: n4 = false, prettify: i3 = false, map: o2 = de } = e || {};
   function s3(e2, l4) {
-    let t9 = e2.replace(/<svg/i, `<symbol id="${l4}"`);
-    t9 = t9.replace(/<\/svg>/i, "</symbol>");
-    const a4 = re(t9);
-    return delete a4.xmlns, delete a4.width, delete a4.height, t9 = ce(t9, a4), t9;
+    let t10 = e2.replace(/<svg/i, `<symbol id="${l4}"`);
+    t10 = t10.replace(/<\/svg>/i, "</symbol>");
+    const a4 = re(t10);
+    return delete a4.xmlns, delete a4.width, delete a4.height, t10 = ce(t10, a4), t10;
   }
   const r3 = [];
   for (const e2 of o2.keys()) {
     const a4 = o2.get(e2);
     if ("string" == typeof a4 && "<svg " === a4.slice(0, 5).toLowerCase()) {
       const n5 = l3 + e2;
-      r3.push(s3(a4, n5)), o2.set(e2, `<svg ${t8 ? 'class="' + t8 + '"' : ""}><use href="#${n5}"></use></svg>`);
+      r3.push(s3(a4, n5)), o2.set(e2, `<svg ${t9 ? 'class="' + t9 + '"' : ""}><use href="#${n5}"></use></svg>`);
     }
   }
   if (!r3.length) return "";
@@ -662,7 +662,13 @@ __export(file_service_api_exports, {
   writeFile: () => writeFile
 });
 
-// client/file-service/joinpaths.js
+// client/file-service/paths.js
+var paths_exports = {};
+__export(paths_exports, {
+  joinPaths: () => joinPaths,
+  parsePath: () => parsePath,
+  relativePath: () => relativePath
+});
 function joinPaths(...paths) {
   const raw = paths.filter((p3) => typeof p3 === "string" && p3.length > 0).join("/").replace(/\\/g, "/");
   if (!raw) return "";
@@ -688,8 +694,6 @@ function joinPaths(...paths) {
   }
   return result === "." ? "" : result;
 }
-
-// client/file-service/parse-path.js
 function parsePath(pathString) {
   const normalized = pathString.replace(/\\/g, "/");
   let root = "";
@@ -727,7 +731,17 @@ function parsePath(pathString) {
   }
   return { root, dir, path, base, name, ext };
 }
-var parse_path_default = parsePath;
+function relativePath(from, to) {
+  const fromParts = joinPaths(from).split("/").filter(Boolean);
+  const toParts = joinPaths(to).split("/").filter(Boolean);
+  let i3 = 0;
+  while (i3 < fromParts.length && i3 < toParts.length && fromParts[i3] === toParts[i3]) {
+    i3++;
+  }
+  const up = Array(fromParts.length - i3).fill("..");
+  const down = toParts.slice(i3);
+  return [...up, ...down].join("/");
+}
 
 // client/file-service/file-service-api.js
 var fsURL = "/app/file";
@@ -735,7 +749,7 @@ function setURL(url) {
   fsURL = url;
 }
 function getURL(filename) {
-  const parsed = parse_path_default(filename);
+  const parsed = parsePath(filename);
   const url = joinPaths(fsURL, "get", parsed.path, parsed.base);
   return url;
 }
@@ -866,37 +880,37 @@ function sortList(list, cols, compare = compareAny) {
 
 // node_modules/vanjs-bootstrap/dist/i18n.modern.js
 function t2() {
-  const t8 = { dict: {}, language: "en", languageDefault: "en", setLanguage(n4) {
-    t8.language = String(n4).toLowerCase(), t8.dict[t8.language] || (t8.language = t8.languageDefault);
-  }, getLanguage: () => t8.language, t(n4) {
+  const t9 = { dict: {}, language: "en", languageDefault: "en", setLanguage(n4) {
+    t9.language = String(n4).toLowerCase(), t9.dict[t9.language] || (t9.language = t9.languageDefault);
+  }, getLanguage: () => t9.language, t(n4) {
     if ("function" == typeof n4 && (n4 = n4()), !n4) return "";
-    var e = (function(t9, n5) {
+    var e = (function(t10, n5) {
       try {
         n5 = n5.split(".");
         for (let e2 = 0; e2 < n5.length; e2++) {
-          if (!t9) return t9;
-          t9 = t9[n5[e2]];
+          if (!t10) return t10;
+          t10 = t10[n5[e2]];
         }
-      } catch (t10) {
+      } catch (t11) {
         return false;
       }
-      return t9;
-    })(t8.dict[t8.language], n4);
+      return t10;
+    })(t9.dict[t9.language], n4);
     return e || (e = n4.split(".").pop()), e;
   }, tPath: (n4) => (n4.endsWith(".") || (n4 += "."), function(e) {
-    return t8.t(n4 + e);
+    return t9.t(n4 + e);
   }), addWords(e, a3, r3) {
-    r3 && (e = { [r3]: e }), a3 && (e = { [a3]: e }), n2(t8.dict, e);
+    r3 && (e = { [r3]: e }), a3 && (e = { [a3]: e }), n2(t9.dict, e);
   } };
-  return t8;
+  return t9;
 }
-function n2(t8, e) {
+function n2(t9, e) {
   for (var a3 in e) try {
-    t8[a3] = e[a3].constructor === Object ? n2(t8[a3], e[a3]) : e[a3];
+    t9[a3] = e[a3].constructor === Object ? n2(t9[a3], e[a3]) : e[a3];
   } catch (n4) {
-    t8[a3] = e[a3];
+    t9[a3] = e[a3];
   }
-  return t8;
+  return t9;
 }
 
 // client/file-service/i18n.js
@@ -1213,7 +1227,6 @@ __export(file_dialog_exports, {
   FileInput: () => FileInput,
   SelectController: () => SelectController,
   SelectFileBox: () => SelectFileBox,
-  selectDirectoryDlg: () => selectDirectoryDlg,
   selectFileDialog: () => selectFileDialog,
   selectFolderDialog: () => selectFolderDialog,
   selectImageFilesDlg: () => selectImageFilesDlg,
@@ -6395,20 +6408,20 @@ defineJQueryPlugin(Toast);
 function t4() {
   return t4 = Object.assign ? Object.assign.bind() : function(e) {
     for (var o2 = 1; o2 < arguments.length; o2++) {
-      var t8 = arguments[o2];
-      for (var n4 in t8) ({}).hasOwnProperty.call(t8, n4) && (e[n4] = t8[n4]);
+      var t9 = arguments[o2];
+      for (var n4 in t9) ({}).hasOwnProperty.call(t9, n4) && (e[n4] = t9[n4]);
     }
     return e;
   }, t4.apply(null, arguments);
 }
 function n3(e, o2) {
   if (null == e) return {};
-  var t8 = {};
+  var t9 = {};
   for (var n4 in e) if ({}.hasOwnProperty.call(e, n4)) {
     if (-1 !== o2.indexOf(n4)) continue;
-    t8[n4] = e[n4];
+    t9[n4] = e[n4];
   }
-  return t8;
+  return t9;
 }
 var l2 = ["id", "class", "header", "body", "footer", "close", "centered", "scrollable", "position", "width", "color", "dialogstyle", "bodystyle"];
 var s2 = ["label", "header", "divider", "text", "active", "disabled", "class", "tag"];
@@ -6428,8 +6441,8 @@ function c2(e = {}, n4) {
     i3.modalResult = void 0, null != o2 && null != n5 && (e = t4({}, e, { position: { left: o2, top: n5 } })), i3.bsm.show();
   }, close(e2) {
     i3.modalResult = e2, i3.bsm.hide();
-  }, asyncOpen: async (e2, o2) => new Promise((t8) => {
-    i3.open(e2, o2), i3.dom.addEventListener("hidden.bs.modal", () => t8(i3.modalResult));
+  }, asyncOpen: async (e2, o2) => new Promise((t9) => {
+    i3.open(e2, o2), i3.dom.addEventListener("hidden.bs.modal", () => t9(i3.modalResult));
   }), get bsm() {
     return s3 || (i3.dom = r2(e), s3 = new Modal(i3.dom, n4), i3.dom.addEventListener("shown.bs.modal", i3.onShown), i3.dom.addEventListener("hidden.bs.modal", i3.onHidden)), s3;
   }, dispose() {
@@ -6449,22 +6462,22 @@ function p2({ class: e } = {}, o2) {
   return d2({ type: "button", class: e || "btn-close", "data-bs-dismiss": "modal", "aria-label": "Close" }, o2);
 }
 function u2(...o2) {
-  const { ul: t8 } = van_default.tags;
-  return t8({ class: "dropdown-menu", style: "display: table; z-index: 0; position: inherit; min-width: 10rem; max-height: 400px; overflow-y: auto;" }, ...o2.map((e) => e instanceof HTMLElement ? e : b2(e)));
+  const { ul: t9 } = van_default.tags;
+  return t9({ class: "dropdown-menu", style: "display: table; z-index: 0; position: inherit; min-width: 10rem; max-height: 400px; overflow-y: auto;" }, ...o2.map((e) => e instanceof HTMLElement ? e : b2(e)));
 }
 function b2(o2) {
   const { li: l3, span: a3, hr: d3, button: i3 } = van_default.tags, r3 = (e) => {
     e.preventDefault(), e.stopPropagation();
   };
   var { label: c3, header: p3, divider: u3, text: m2, active: b3, disabled: f3, class: h2, tag: v2 } = o2, y2 = n3(o2, s2), g2 = (o3) => () => {
-    let t8 = o3;
-    return van_default.val(b3) && (t8 += " active"), van_default.val(f3) && (t8 += " disabled"), van_default.val(h2) && (t8 += " " + van_default.val(h2)), t8;
+    let t9 = o3;
+    return van_default.val(b3) && (t9 += " active"), van_default.val(f3) && (t9 += " disabled"), van_default.val(h2) && (t9 += " " + van_default.val(h2)), t9;
   };
   return p3 ? l3((v2 = v2 ? van_default.tags[v2] : a3)(t4({ class: g2("dropdown-header fw-bold border-bottom"), onclick: r3 }, y2), c3)) : u3 ? l3((v2 = v2 ? van_default.tags[v2] : d3)(t4({ class: g2("dropdown-divider"), onclick: r3 }, y2), c3)) : m2 ? l3((v2 = v2 ? van_default.tags[v2] : a3)(t4({ class: g2("dropdown-item-text"), onclick: r3 }, y2), c3)) : (v2 = v2 ? van_default.tags[v2] : i3, y2.type = "button", l3(v2(t4({ class: g2("dropdown-item"), role: "button" }, y2), c3)));
 }
 function f2(...e) {
-  const o2 = u2(...e), t8 = c2({ close: false, dialogstyle: "display: table; padding: 0;", bodystyle: "padding: 0;", body: o2 });
-  return o2.addEventListener("click", () => t8.close()), t8;
+  const o2 = u2(...e), t9 = c2({ close: false, dialogstyle: "display: table; padding: 0;", bodystyle: "padding: 0;", body: o2 });
+  return o2.addEventListener("click", () => t9.close()), t9;
 }
 
 // client/file-service/event-emitter.js
@@ -6543,7 +6556,7 @@ function SelectController(opt = {}) {
     },
     init() {
       if (initialFileName) {
-        const parsed = parse_path_default(initialFileName);
+        const parsed = parsePath(initialFileName);
         self.fileName = parsed.base;
         initialDir = parsed.dir;
       }
@@ -6764,7 +6777,7 @@ function ButtonSave(args) {
   const { controller, label: label2 = t5("ButtonSave"), ...props } = args;
   const fileOk = van_default.state(false);
   const checkName = () => {
-    const { name, ext } = parse_path_default(controller.fileName);
+    const { name, ext } = parsePath(controller.fileName);
     fileOk.val = isValidFilename(name) && controller.isValidExtension(ext);
   };
   controller.on("fileNameChange", checkName);
@@ -6993,9 +7006,6 @@ async function selectImageFilesDlg({ dir, header, multiple = true }) {
     ]
   });
   return res;
-}
-async function selectDirectoryDlg({ dir, header, event: event2 }) {
-  return selectFilesDlg({ dir, header, mode: "dir", multiple: false, event: event2 });
 }
 async function selectFileDialog({ dir, header, mime, filter, multiple = false, event: event2 }) {
   if (mime && MIME_GROUPS[mime]) {
@@ -7232,7 +7242,7 @@ var FlexibleSelect = class extends HTMLElement {
 customElements.define("flexible-select", FlexibleSelect);
 
 // client/file-service/index.js
-var all = { ...file_service_api_exports, ...file_tools_exports, ...file_dialog_exports, i18n: i18n_default, parsePath: parse_path_default, joinPaths };
+var all = { ...file_service_api_exports, ...file_tools_exports, ...file_dialog_exports, i18n: i18n_default, ...paths_exports };
 var file_service_default = all;
 
 // client/file-service.js
@@ -7466,6 +7476,7 @@ var appCtrl = {
     } catch (error) {
       console.error(error.message);
     }
+    await appCtrl.checkProject();
     appCtrl.emit("session");
     appCtrl.emit("project");
   },
@@ -7481,10 +7492,23 @@ var appCtrl = {
       console.error(error.message);
     }
   },
+  async checkProject() {
+    appCtrl.projectOk = false;
+    if (!appCtrl.session || !appCtrl.session.project || !appCtrl.session.projectFile) {
+      console.log("no project data");
+      return;
+    }
+    const exists2 = await file_service_default2.exists(appCtrl.session.projectFile);
+    if (exists2) {
+      appCtrl.projectOk = true;
+    } else {
+      console.log("project file not exists", appCtrl.session.projectFile);
+    }
+  },
   async postFile() {
     if (!appCtrl.session.projectFile) return;
     const text = JSON.stringify(appCtrl.session.project, null, 2);
-    return await file_service_default2.writeFile(appCtrl.session.projectFile, text);
+    appCtrl.projectOk = !!await file_service_default2.writeFile(appCtrl.session.projectFile, text);
   },
   // report changes for auto save and browser refresh
   // what: undefined or 'all' || 'session' = save to backend || 'project' = save to file
@@ -7520,7 +7544,7 @@ var appCtrl = {
   async saveProject() {
     if (!appCtrl.session.projectFile) return;
     const text = JSON.stringify(appCtrl.session.project, null, 2);
-    const ok = await file_service_default2.writeFile(appCtrl.session.projectFile, text);
+    appCtrl.projectOk = !!await file_service_default2.writeFile(appCtrl.session.projectFile, text);
   },
   async openProjectFile(filename) {
     if (!filename) return;
@@ -7531,6 +7555,7 @@ var appCtrl = {
       }
       appCtrl.session.projectFile = filename;
       appCtrl.session.project = JSON.parse(txt);
+      appCtrl.projectOk = true;
       handleRecentProject(filename);
       appCtrl.changed("session");
     } catch (err) {
@@ -7665,6 +7690,7 @@ function DirectoryInput(props) {
 
 // client/page-gallery.js
 var { div: div3, dialog, img: img2, input, textarea, button, span, label } = van_default.tags;
+var t7 = i18n_default2.tPath("page-gallery");
 var imagesState = van_default.state([]);
 var movingIndex = van_default.state(null);
 var imageStateChange = () => {
@@ -7762,7 +7788,7 @@ var CloseButton = button(
   {
     type: "button",
     class: "fullscreen-modal-close",
-    "aria-label": "Schlie\xDFen",
+    "aria-label": t7("Close"),
     onclick: (event2) => {
       event2.stopPropagation();
       hideFullscreen();
@@ -7774,7 +7800,7 @@ var ModalDialog = dialog(
   {
     id: "gallery-list-modal",
     class: "fullscreen-modal",
-    "aria-label": "Vollbildansicht",
+    "aria-label": t7("FullScreen"),
     onclick: () => hideFullscreen()
   },
   CloseButton,
@@ -7801,7 +7827,7 @@ var GalleryEditor = () => {
       if (imagesState.val.length === 0) {
         return div3(
           { class: "alert alert-light text-center border py-5" },
-          "Noch keine Bilder vorhanden. Klicke oben rechts auf \u201E+ Bilder hinzuf\xFCgen\u201C."
+          t7("NoImages")
         );
       }
       return div3(
@@ -7836,13 +7862,13 @@ var GalleryEditor = () => {
                   class: "btn btn-outline-secondary",
                   disabled: idx === 0,
                   onclick: () => moveItem(idx, idx - 1),
-                  title: "Nach oben"
+                  title: t7("Nach oben")
                 }, "\u2191"),
                 button({
                   class: "btn btn-outline-secondary",
                   disabled: idx === imagesState.val.length - 1,
                   onclick: () => moveItem(idx, idx + 1),
-                  title: "Nach unten"
+                  title: t7("Nach unten")
                 }, "\u2193")
               ),
               // Cut & Paste Button
@@ -7850,15 +7876,15 @@ var GalleryEditor = () => {
                 class: `btn btn-outline-primary btn-sm ${isCompact ? "" : "w-100 py-0 mt-1"}`,
                 style: "font-size: 0.75rem;",
                 onclick: () => movingIndex.val = idx
-              }, "Cut") : isBeingMoved ? button({
+              }, t7("Cut")) : isBeingMoved ? button({
                 class: `btn btn-secondary btn-sm ${isCompact ? "" : "w-100 py-0 mt-1"}`,
                 style: "font-size: 0.75rem;",
                 onclick: () => movingIndex.val = null
-              }, "Abbruch") : button({
+              }, t7("Abbruch")) : button({
                 class: `btn btn-success btn-sm ${isCompact ? "" : "w-100 py-0 mt-1"}`,
                 style: "font-size: 0.75rem;",
                 onclick: () => moveItem(movingIndex.val, idx)
-              }, "Paste")
+              }, t7("Paste"))
             ),
             // 2. Bild-Vorschau & Rotation
             div3(
@@ -7885,20 +7911,20 @@ var GalleryEditor = () => {
               { class: "flex-grow-1" },
               isCompact ? div3(
                 { class: "d-flex flex-column" },
-                span({ class: "fw-semibold text-truncate" }, item.title || "(Ohne Titel)"),
+                span({ class: "fw-semibold text-truncate" }, item.title || t7("(Ohne Titel)")),
                 item.comment && span({ class: "text-muted small text-truncate", style: "max-width: 450px;" }, item.comment)
               ) : [
                 input({
                   type: "text",
                   class: "form-control form-control-sm mb-2 fw-semibold",
-                  placeholder: "Titel eingeben...",
+                  placeholder: t7("Titel eingeben..."),
                   value: item.title,
                   oninput: (e) => updateField(idx, "title", e.target.value)
                 }),
                 textarea({
                   class: "form-control form-control-sm",
                   rows: 2,
-                  placeholder: "Optionale Beschreibung...",
+                  placeholder: t7("Optionale Beschreibung..."),
                   value: item.comment,
                   oninput: (e) => updateField(idx, "comment", e.target.value)
                 })
@@ -7907,7 +7933,7 @@ var GalleryEditor = () => {
             // 4. Löschen-Button ganz rechts
             button({
               class: "btn btn-outline-danger btn-sm",
-              title: "Bild aus Liste entfernen",
+              title: t7("Bild aus Liste entfernen"),
               onclick: () => removeItem(idx)
             }, "\xD7")
           );
@@ -7918,10 +7944,38 @@ var GalleryEditor = () => {
     ModalDialog
   );
 };
+i18n_default2.addWords({
+  "NoImages": "Noch keine Bilder vorhanden. Klicke oben auf \u201EBilder hinzuf\xFCgen\u201C.",
+  "Close": "Schlie\xDFen",
+  "FullScreen": "Vollbildansicht",
+  "Nach oben": "Nach oben",
+  "Nach unten": "Nach unten",
+  "Cut": "Cut",
+  "Abbruch": "Abbruch",
+  "Paste": "Einf\xFCgen",
+  "(Ohne Titel)": "(Ohne Titel)",
+  "Titel eingeben...": "Titel eingeben...",
+  "Optionale Beschreibung...": "Optionale Beschreibung...",
+  "Bild aus Liste entfernen": "Bild aus Liste entfernen"
+}, "de", "page-gallery");
+i18n_default2.addWords({
+  "NoImages": "Click on \u201CAdd Images\u201D at the top.",
+  "Close": "Close",
+  "FullScreen": "Full Screen",
+  "Nach oben": "move up",
+  "Nach unten": "move down",
+  "Cut": "Cut",
+  "Abbruch": "Cancel",
+  "Paste": "Paste",
+  "(Ohne Titel)": "(No Titel)",
+  "Titel eingeben...": "Enter Titel ...",
+  "Optionale Beschreibung...": "Optional Description...",
+  "Bild aus Liste entfernen": "Remove image from list"
+}, "en", "page-gallery");
 var page_gallery_default = GalleryEditor;
 
 // client/app.js
-var { t: t7 } = i18n_default2;
+var { t: t8 } = i18n_default2;
 var mainPage = projectPanel;
 var appPage = Page();
 var app_default = appPage;
@@ -7953,7 +8007,7 @@ function setDarkTheme(value) {
 }
 async function showGallery() {
   const { a: a3, div: div4, h2, iframe, p: p3 } = van_default.tags;
-  const t8 = i18n_default2.tPath("gallery-page");
+  const t9 = i18n_default2.tPath("gallery-page");
   let generatorResult, resultPage;
   try {
     const response = await fetch("api/makegallery", {
@@ -7970,7 +8024,7 @@ async function showGallery() {
   }
   if (!generatorResult || generatorResult.error || !generatorResult?.indexFilePath) {
     mainPage = () => div4(
-      h2(t8("errorHeader")),
+      h2(t9("errorHeader")),
       div4(
         { class: "mt-4 p-4 bg-danger text-white fs-3" },
         p3("Error: ", generatorResult?.error || ""),
@@ -7984,7 +8038,7 @@ async function showGallery() {
   mainPage = () => div4(
     // not allowed
     // a({href: 'file:///' + generatorResult.indexFilePath, target:"_blank", rel:"noopener noreferrer"}, t('open in new tab')),
-    a3({ href: file_service_default2.getURL(generatorResult.indexFilePath), target: "_blank", rel: "noopener noreferrer" }, t8("open in new tab")),
+    a3({ href: file_service_default2.getURL(generatorResult.indexFilePath), target: "_blank", rel: "noopener noreferrer" }, t9("open in new tab")),
     iframe({
       src: file_service_default2.getURL(generatorResult.indexFilePath),
       // filename as url
@@ -8019,10 +8073,17 @@ function Page() {
   );
 }
 function projectPanel() {
-  const t8 = i18n_default2.tPath("project-panel");
+  const { div: div4 } = van_default.tags;
+  const t9 = i18n_default2.tPath("project-panel");
+  if (!app_ctrl_default.projectOk) {
+    return div4(
+      { class: "alert alert-light text-center border py-5" },
+      t9("no project file")
+    );
+  }
   const project = app_ctrl_default.session.project || {};
   const values = { ...project, projectFile: app_ctrl_default.session.projectFile };
-  const fb = _({ cols: "2 4", autoRow: true, rowClass: "mb-2", values }).add({ name: "title", label: t8("Title") }).add({ name: "name", label: t8("Name") }).add({ name: "directory", label: t8("Directory"), input: DirectoryInput, cols: "2 10" }).add({ name: "projectFile", label: t8("Filename"), readonly: true, cols: "2 10" });
+  const fb = _({ cols: "2 4", autoRow: true, rowClass: "mb-2", values }).add({ name: "title", label: t9("Title") }).add({ name: "name", label: t9("Name") }).add({ name: "directory", label: t9("Directory"), input: DirectoryInput, cols: "2 10" }).add({ name: "projectFile", label: t9("Filename"), readonly: true, cols: "2 10" });
   fb.onChange((name, value) => {
     const { projectFile, ...values2 } = fb.values;
     app_ctrl_default.session.project = { ...app_ctrl_default.session.project, ...values2 };
@@ -8034,16 +8095,18 @@ i18n_default2.addWords({
   Title: "\xDCberschrift",
   Name: "Name",
   Directory: "Zielverzeichnis",
-  Filename: "Dateiname"
+  Filename: "Dateiname",
+  "no project file": "Bitte \xF6ffnen sie eine Projektdatei"
 }, "de", "project-panel");
 i18n_default2.addWords({
   Title: "Title",
   Name: "Name",
   Directory: "Destination Folder",
-  Filename: "File Name"
+  Filename: "File Name",
+  "no project file": "Please open a project file"
 }, "en", "project-panel");
 function appMenu() {
-  const t8 = i18n_default2.tPath("appMenu");
+  const t9 = i18n_default2.tPath("appMenu");
   const { h4, span: span2 } = van_default.tags;
   const iconLabel = (icon, label2) => span2(be(icon, { class: "me-1" }), label2);
   const hash3 = window.location.hash;
@@ -8051,29 +8114,29 @@ function appMenu() {
     brand: h4(
       { class: "nav-brand me-3 my-0 d-flex align-items-center" },
       be("LOGO", { class: "me-2 mt-1" }),
-      t8("Gallery Maker")
+      t9("Gallery Maker")
     ),
     items: [
       {
-        label: iconLabel("FILE", t8("File")),
+        label: iconLabel("FILE", t9("File")),
         items: [
-          { label: iconLabel("SPACE", t8("New Project")), onclick: app_ctrl_default.newProject },
-          { label: iconLabel("SPACE", t8("Open Project")), onclick: app_ctrl_default.openProject },
-          { label: iconLabel("SPACE", t8("Open Recent Project")), onclick: app_ctrl_default.openRecentProject },
-          { label: iconLabel("SPACE", t8("Save Project")), onclick: app_ctrl_default.saveProject },
-          { label: iconLabel("SPACE", t8("Save Project As")), onclick: app_ctrl_default.saveProjectAs }
+          { label: iconLabel("SPACE", t9("New Project")), onclick: app_ctrl_default.newProject },
+          { label: iconLabel("SPACE", t9("Open Project")), onclick: app_ctrl_default.openProject },
+          { label: iconLabel("SPACE", t9("Open Recent Project")), onclick: app_ctrl_default.openRecentProject },
+          { label: iconLabel("SPACE", t9("Save Project")), onclick: app_ctrl_default.saveProject, disabled: !app_ctrl_default.projectOk },
+          { label: iconLabel("SPACE", t9("Save Project As")), onclick: app_ctrl_default.saveProjectAs, disabled: !app_ctrl_default.projectOk }
         ]
       },
-      { label: iconLabel("PROJECT", t8("Project")), onclick: showProject },
-      { label: iconLabel("IMAGELIST", t8("Images")), onclick: showImages },
-      { label: iconLabel("GALLERY", t8("Make")), onclick: showGallery },
-      { label: iconLabel("ADDPICT", t8("Add Images")), onclick: app_ctrl_default.addImageFiles },
+      { label: iconLabel("PROJECT", t9("Project")), onclick: showProject },
+      { label: iconLabel("IMAGELIST", t9("Images")), onclick: showImages, disabled: !app_ctrl_default.projectOk },
+      { label: iconLabel("GALLERY", t9("Make")), onclick: showGallery, disabled: !app_ctrl_default.projectOk },
+      { label: iconLabel("ADDPICT", t9("Add Images")), onclick: app_ctrl_default.addImageFiles, disabled: !app_ctrl_default.projectOk },
       // {label: iconLabel('OPTIONS',t('Options')), onclick: appCtrl.addImageFiles},
       {
-        label: iconLabel("OPTIONS", t8("Options")),
+        label: iconLabel("OPTIONS", t9("Options")),
         items: [
           {
-            label: app_ctrl_default.session.compactMode ? iconLabel("CHECK", t8("compactMode")) : iconLabel("SPACE", t8("compactMode")),
+            label: app_ctrl_default.session.compactMode ? iconLabel("CHECK", t9("compactMode")) : iconLabel("SPACE", t9("compactMode")),
             // active: appCtrl.session.compactMode,
             onclick: () => {
               app_ctrl_default.session.compactMode = !app_ctrl_default.session.compactMode;
@@ -8081,7 +8144,7 @@ function appMenu() {
             }
           },
           {
-            label: getDarkTheme() ? iconLabel("CHECK", t8("darkTheme")) : iconLabel("SPACE", t8("darkTheme")),
+            label: getDarkTheme() ? iconLabel("CHECK", t9("darkTheme")) : iconLabel("SPACE", t9("darkTheme")),
             // active: getDarkTheme(),
             onclick: () => {
               setDarkTheme(!getDarkTheme());
@@ -8089,7 +8152,7 @@ function appMenu() {
             }
           },
           {
-            label: iconLabel("SPACE", t8("language")),
+            label: iconLabel("SPACE", t9("language")),
             onclick: () => {
               i18n_default2.setLanguage(i18n_default2.language === "en" ? "de" : "en");
               app_ctrl_default.session.language = i18n_default2.language;

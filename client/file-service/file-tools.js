@@ -1,7 +1,7 @@
 import { Icon } from 'vanjs-bootstrap';
 import { sortList } from './sorter';
 import * as fs from './file-service-api.js';
-import joinPaths from './joinpaths.js';
+import {joinPaths} from './paths.js';
 import i18n from './i18n.js';
 
 const {t} = i18n;

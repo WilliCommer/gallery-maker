@@ -135,7 +135,15 @@ function Page() {
 // edit project settings
 
 function projectPanel() {
+  const {div} = van.tags
   const t = i18n.tPath('project-panel');
+
+  if (!appCtrl.projectOk) {
+    return div({ class: "alert alert-light text-center border py-5" },
+      t('no project file')
+    );
+  }
+
   const project = appCtrl.session.project || {}
   const values = {...project, projectFile: appCtrl.session.projectFile}
   const fb = vanB.FormBuilder({cols: '2 4', autoRow: true, rowClass: 'mb-2', values})
@@ -157,13 +165,15 @@ i18n.addWords({
   Title: 'Überschrift',
   Name: 'Name',
   Directory: 'Zielverzeichnis',
-  Filename: 'Dateiname'
+  Filename: 'Dateiname',
+  'no project file': 'Bitte öffnen sie eine Projektdatei',
 }, 'de', 'project-panel')
 i18n.addWords({
   Title: 'Title',
   Name: 'Name',
   Directory: 'Destination Folder',
-  Filename: 'File Name'
+  Filename: 'File Name',
+  'no project file': 'Please open a project file',
 }, 'en', 'project-panel')
 
 
@@ -190,14 +200,14 @@ function appMenu() {
           { label: iconLabel('SPACE', t('New Project')), onclick: appCtrl.newProject },
           { label: iconLabel('SPACE', t('Open Project')), onclick: appCtrl.openProject },
           { label: iconLabel('SPACE', t('Open Recent Project')), onclick: appCtrl.openRecentProject},
-          { label: iconLabel('SPACE', t('Save Project')), onclick: appCtrl.saveProject },
-          { label: iconLabel('SPACE', t('Save Project As')), onclick: appCtrl.saveProjectAs },
+          { label: iconLabel('SPACE', t('Save Project')), onclick: appCtrl.saveProject, disabled: !appCtrl.projectOk },
+          { label: iconLabel('SPACE', t('Save Project As')), onclick: appCtrl.saveProjectAs, disabled: !appCtrl.projectOk },
         ]
       },
       {label: iconLabel('PROJECT',t('Project')), onclick: showProject},
-      {label: iconLabel('IMAGELIST',t('Images')), onclick: showImages},
-      {label: iconLabel('GALLERY',t('Make')), onclick: showGallery},
-      {label: iconLabel('ADDPICT',t('Add Images')), onclick: appCtrl.addImageFiles},
+      {label: iconLabel('IMAGELIST',t('Images')), onclick: showImages, disabled: !appCtrl.projectOk},
+      {label: iconLabel('GALLERY',t('Make')), onclick: showGallery, disabled: !appCtrl.projectOk},
+      {label: iconLabel('ADDPICT',t('Add Images')), onclick: appCtrl.addImageFiles, disabled: !appCtrl.projectOk},
       // {label: iconLabel('OPTIONS',t('Options')), onclick: appCtrl.addImageFiles},
       {label: iconLabel('OPTIONS',t('Options')),
         items: [
